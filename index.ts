@@ -6,9 +6,9 @@ addButton.addEventListener("click", function () {
     const addInput: string = (document.getElementById("addInput") as HTMLInputElement).value;
 
     if (tasksDiv.innerText === "Nothing to do yet") {
-        tasksDiv.innerHTML = addInput;
+        tasksDiv.innerHTML = "<input type='checkbox'>" + addInput;
     }
     else {
-        tasksDiv.innerHTML = addInput + "<br>" + tasksDiv.innerHTML;
+        tasksDiv.innerHTML = "<input type='checkbox'>" + addInput + "<br>" + tasksDiv.innerHTML;
     }
 })
