@@ -51,6 +51,23 @@ addButton.addEventListener("click", () => {
     span.contentEditable = "true";
     span.textContent = taskText;
 
+    chk.addEventListener("click", function () {
+        if (chk.checked) {
+            span.innerHTML = "<s>" + taskText + "</s>";
+        }
+        else {
+            span.innerHTML = taskText;
+        }
+    })
+
+    // Can't add enters to task name
+    span.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            span.blur();
+        }
+    });
+
     // Delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";

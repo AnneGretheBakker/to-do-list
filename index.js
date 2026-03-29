@@ -1,52 +1,9 @@
 "use strict";
-// // Add a task
-// const addButton: HTMLButtonElement = document.getElementById("add") as HTMLButtonElement;
-//
-// addButton.addEventListener("click", function () {
-//     const tasksDiv: HTMLDivElement = document.getElementById("task list") as HTMLDivElement;
-//     const addInput: string = (document.getElementById("addInput") as HTMLInputElement).value;
-//
-//     const deleteBtn = document.createElement("button");
-//     deleteBtn.textContent = "Delete";
-//     deleteBtn.className = "deleteButton";
-//
-//     if (tasksDiv.innerText === "Nothing to do yet") {
-//         deleteBtn.id = "delete1";
-//
-//         deleteBtn.addEventListener("click", () => {
-//             deleteTask("1");
-//         });
-//
-//         tasksDiv.innerHTML = "<li id='1' class='listItem'><input type='checkbox'><span contenteditable='true'>" +
-//             addInput + "</span>" + "</li>";
-//
-//         document.getElementById("1")!.appendChild(deleteBtn);
-//     }
-//     else {
-//         const listItemsAmount = document.querySelectorAll(".listItem").length;
-//         deleteBtn.id = "delete" + (listItemsAmount + 1);
-//
-//         deleteBtn.addEventListener("click", () => {
-//             deleteTask((listItemsAmount + 1).toString());
-//         });
-//
-//         tasksDiv.innerHTML += "<li id='" + (listItemsAmount + 1) + "' class='listItem'><input type='checkbox'>" +
-//             "<span contenteditable='true'>" + addInput + "</span></li>"
-//
-//         document.getElementById((listItemsAmount + 1).toString())!.appendChild(deleteBtn);
-//     }
-// })
-//
-// // Delete tasks
-// function deleteTask(id:string) {
-//     const li = document.getElementById(id)
-//     li!.remove();
-// }
+// Get elements
 const addButton = document.getElementById("add");
 const taskList = document.getElementById("taskList");
 const addInput = document.getElementById("addInput");
-console.log("taskList element:", taskList);
-// Helper to update the "Nothing to do yet" message
+// Remove or add the empty message
 function updateEmptyMessage() {
     const emptyMsg = document.getElementById("emptyMessage");
     const hasItems = taskList?.children.length > 0;
@@ -60,7 +17,7 @@ function updateEmptyMessage() {
         emptyMsg.remove();
     }
 }
-// Delete function
+// Delete tasks
 function deleteTask(id) {
     const li = document.getElementById(id);
     li?.remove();
@@ -88,6 +45,21 @@ addButton.addEventListener("click", () => {
     const span = document.createElement("span");
     span.contentEditable = "true";
     span.textContent = taskText;
+    chk.addEventListener("click", function () {
+        if (chk.checked) {
+            span.innerHTML = "<s>" + taskText + "</s>";
+        }
+        else {
+            span.innerHTML = taskText;
+        }
+    });
+    // Can't add enters to task name
+    span.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            span.blur();
+        }
+    });
     // Delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
