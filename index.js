@@ -47,10 +47,10 @@ addButton.addEventListener("click", () => {
     span.textContent = taskText;
     chk.addEventListener("click", function () {
         if (chk.checked) {
-            span.innerHTML = "<s>" + taskText + "</s>";
+            span.innerHTML = "<s>" + span.innerText + "</s>";
         }
         else {
-            span.innerHTML = taskText;
+            span.innerHTML = span.innerText;
         }
     });
     // Can't add enters to task name
